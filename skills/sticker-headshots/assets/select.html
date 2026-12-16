@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>造型试镜 · 选帧</title>
+<style>body{margin:0 auto;padding:22px;color:#192321;background:#f7f6f2;font:15px system-ui;max-width:1520px}header{position:sticky;top:0;background:#f7f6f2;z-index:1;padding:12px 0}h1{margin:0;font-size:24px}p{margin:6px 0}main{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(154px,1fr))}button,textarea{font:inherit;background:white;border:1px solid #d2d6d3;color:inherit;padding:6px;border-radius:5px}button{cursor:pointer;font:14px monospace}img{width:100%;display:block;margin-bottom:6px}button[aria-pressed=true]{background:#174f41;color:white;outline:2px solid #174f41}textarea{width:100%;box-sizing:border-box}span{color:#176b56}</style>
+<header><h1>造型试镜　<span id="count"></span></h1><p>点画面多选，再点取消。复制下方帧号发回对话，即可导出原尺寸图片。</p><textarea id="list" readonly rows="2" aria-label="已选帧号"></textarea></header>
+<main></main><script>
+const frames=FRAME_DATA,area=document.querySelector('textarea'),picked=new Set();
+function sync(){area.value=frames.filter(x=>picked.has(x.id)).map(x=>x.id).join(' ');document.querySelector('span').textContent='已选 '+picked.size+' / '+frames.length}
+for(const f of frames){
+ const b=document.createElement('button'),im=new Image();im.loading='lazy';im.src='thumbs/'+f.id+'.jpg';im.alt=f.id;
+ b.append(im,f.id+' · '+f.t.toFixed(3)+'s');b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{if(picked.has(f.id))picked.delete(f.id);else picked.add(f.id);b.setAttribute('aria-pressed',String(picked.has(f.id)));sync()};
+ document.querySelector('main').appendChild(b)
+}sync();area.onclick=()=>area.select()
+</script></html>

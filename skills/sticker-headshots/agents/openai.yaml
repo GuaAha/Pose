@@ -1,0 +1,4 @@
+interface:
+  display_name: "卖点贴人像 · 造型试镜"
+  short_description: "根据人像锚点与动作参考图生成白棚分镜静帧，支持造型试镜编排和视频选帧"
+  default_prompt: "使用 $sticker-headshots，图 1 为人像锚点，其余为动作参考。保持人物和服装一致，白棚柔光，3∶4 竖版，每个动作独立输出一张 PNG，只出静帧。"
