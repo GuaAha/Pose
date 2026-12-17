@@ -1,36 +1,53 @@
 # Pose
 
-用一张人像锚点图和多张动作参考图，在 Codex 里制作白棚人像分镜。适合测试模特转头、抓发、提发喷雾、手持造型工具等姿态。每张分镜保留动作编号，方便对照和选片。
+给 Codex 一张人像锚点和几张动作参考图，每个动作得到一张独立的白棚人像 PNG。适合对照转头、抓发、提发喷雾和手持工具等姿态。文件名沿用动作编号，便于选片。
 
-## 安装
+**v1.2.0** 使用 **TapNow MCP · Seedream 5.5 · 4K · 3:4**，交付 **2496 × 3312 像素**。已有视频仍可完全在本地选帧。
 
-把下面一段发给 Codex 即可。
+## 第一次安装
+
+把下面一段直接发给 Codex。已有旧版也可以用这段升级。
 
 ```text
-请用 $skill-installer 从 https://github.com/GuaAha/Pose/tree/v1.1.0/skills/pose 安装 Pose 到我的 Codex 用户技能目录。若已存在 pose，请先检查版本，保留本地修改。安装后验证技能文件，并告诉我如何使用 $pose。
+请用 $skill-installer 从 https://github.com/GuaAha/Pose/tree/v1.2.0/skills/pose 安装 Pose。已有 pose 时先安装到临时目录，备份旧版到技能目录之外并保留本地修改，再升级。读取 pose/references/tapnow-setup.md，帮我检查 TapNow MCP，缺失时引导我安装并授权。只做连接和参数检查，不上传素材、不生成图片。
 ```
 
-也可以手动把 [skills/pose](skills/pose) 整个目录放到 `$CODEX_HOME/skills/` 下，默认路径是 `~/.codex/skills/pose/SKILL.md`。确保没有嵌套两层同名文件夹。下一轮对话可通过 `$pose` 调用。
+1. 打开「插件 / Plugins」，搜索 **TapNow**，安装并连接。浏览器打开后，用自己的 TapNow 账号登录并授权。
+2. 返回 Codex，新建对话，发送 `用 $pose 自检 TapNow 的 Seedream 5.5、4K、3:4 和本地导出环境，不上传、不生成。`
+3. 如果没有插件入口，按 [TapNow MCP 安装指引](skills/pose/references/tapnow-setup.md) 选择对应站点，在「设置 → MCP 服务器」手动添加。两种方式任选一种。
 
-## 从 v1.0.0 迁移
-
-旧版名为 `sticker-headshots`。新版本安装到独立的 `pose` 目录，原有技能不会被覆盖。请将提示词中的 `$sticker-headshots` 改为 `$pose`。确认新版本可用后，如需避免重复显示，可将旧版文件夹备份到技能目录之外。
+[手动下载 Pose-v1.2.0.zip](https://github.com/GuaAha/Pose/releases/download/v1.2.0/Pose-v1.2.0.zip) · [安装、升级和常见问题](skills/pose/references/tapnow-setup.md)
 
 ## 生成分镜静帧
 
-第一张放清晰的正脸照，后面按顺序附上动作参考图。需要指定产品时，另附清晰产品图并说明哪张是产品参考。
+先附上清晰的正脸锚点，再附动作参考图。需要指定产品时，另附清晰产品图并说明编号。
 
 ```text
-使用 $pose。图 1 是人像锚点，保留五官、发型、发色、配饰和服装。其余图只参考动作、眼神和道具。用 Codex 内置图像模型，白棚柔光、3∶4 竖版、头肩入镜。每个动作单独输出一张 PNG，按动作图编号，只出静帧，不做视频。
+用 $pose。图 1 是人像锚点，保持五官、发型、发色、配饰和服装一致。其余图片只取动作、视线和道具关系。白棚柔光、头肩入镜，按动作编号各出一张 2496 × 3312 PNG。先报总费用，确认后再生成，只出静帧。
 ```
 
-静帧需要当前 Agent 可用的图像生成能力，无需安装视频依赖。两轮测试各生成了六张独立静帧。建议逐张检查侧脸特征、手指与发束的接触、道具方向和包装小字。
+参考图和生成结果会保存在 TapNow 画布上，项目成员可能看到。生图消耗 Tapies，请核对项目与报价。未连接或模型不可用时，Pose 会提示排查，不会自动切换平台。
+
+## 生成与交付尺寸
+
+| 环节 | 规格 |
+| --- | --- |
+| TapNow 请求 | `seedream-5.5` · `resolution=4K` · `aspect_ratio=3:4` · 每个动作单独请求一张 |
+| 原图 | 独立保留并核对实际像素，生成接口按档位和比例出图 |
+| 交付 | 宽 2496 × 高 3312 的 PNG，实际比例 52:69 |
+
+指定像素与严格 3:4 略有差异。标准 3:4 原图等比缩至 2484 × 3312，左右各补 6 像素白边。原图已是交付尺寸时不改大小。脚本拒绝放大低分辨率图或覆盖已有文件。
+
+如需手动导出，在技能目录用 Python 3.11+ 运行以下命令。Windows 可用 `py`，macOS 或 Linux 可用 `python3`。
+
+```sh
+python -m pip install "Pillow>=10"
+python scripts/finish_still.py originals/A01.jpg final/A01.png
+```
 
 ## 可选的 10 秒视频与选帧
 
-视频生成需要另有可用且获授权的视频模型。此仓库提供动作编排说明和本地选帧工具，不含生成模型。仅有图片能力时可做静帧测试，不能验证动作连续性。
-
-已有 10 秒视频时，在技能目录内使用 Python 3.11 或以上版本运行下列命令。Windows 可把 `python` 换成 `py`。
+Seedream 5.5 负责静帧。连续视频需另选可用的 TapNow 视频模型并确认费用。已有视频仅选帧时，无需连接 TapNow，导出保留视频原始像素。
 
 ```sh
 python -m pip install Pillow av
@@ -38,4 +55,4 @@ python scripts/frames.py review casting.mp4 review-01
 python scripts/frames.py export casting.mp4 review-01 F0012 F0088 6.25s
 ```
 
-首次运行使用新目录。打开 `review-01/选帧.html` 选图，将示例中的帧号或时间替换成你的选择。导出的原尺寸 PNG 位于 `review-01/selected/`。示例中的视频由使用者提供。
+首次运行使用新目录。打开 `review-01/选帧.html` 选图，将示例中的帧号或时间换成你的选择。导出的原尺寸 PNG 位于 `review-01/selected/`。

@@ -1,4 +1,12 @@
 interface:
   display_name: "Pose"
-  short_description: "根据人像锚点与动作参考图生成白棚分镜静帧，支持造型试镜编排和视频选帧"
-  default_prompt: "使用 $pose，图 1 为人像锚点，其余为动作参考。保持人物和服装一致，白棚柔光，3∶4 竖版，每个动作独立输出一张 PNG，只出静帧。"
+  short_description: "用 TapNow 的 Seedream 5.5 制作 4K 白棚人像分镜，支持本地视频选帧"
+  default_prompt: "用 $pose 在 TapNow 上用 Seedream 5.5 生成 4K、3:4 白棚静帧。图 1 锁定人物，其余图只参考动作，每个动作交付一张 2496 × 3312 PNG。"
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "tapnow"
+      description: "TapNow MCP for Seedream 5.5 image generation"
+      transport: "streamable_http"
+      url: "https://mcp.tapnow.ai/api/agent-gateway/mcp/general/mcp"
