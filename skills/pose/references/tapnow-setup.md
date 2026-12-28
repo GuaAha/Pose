@@ -7,10 +7,10 @@ Pose 提供分镜流程，TapNow MCP 负责生图。已有 Pose 可直接做第 
 把下面这段发给 Codex。若首次安装后当前对话还找不到 `$pose`，重启 Codex 并新建对话。
 
 ```text
-请用 $skill-installer 从 https://github.com/GuaAha/Pose/tree/v1.2.0/skills/pose 安装 Pose。已有 pose 时先安装到临时目录，备份旧版到技能目录之外并保留本地修改，再升级。读取 pose/references/tapnow-setup.md，帮我检查 TapNow MCP，缺失时引导我安装并授权。只做连接和参数检查，不上传素材、不生成图片。
+请用 $skill-installer 从 https://github.com/GuaAha/Pose/tree/v1.2.1/skills/pose 安装 Pose。已有 pose 时先安装到临时目录，备份旧版到技能目录之外并保留本地修改，再升级。读取 pose/references/tapnow-setup.md，帮我检查 TapNow MCP，缺失时引导我安装并授权。只做连接和参数检查，不上传素材、不生成图片。
 ```
 
-手动安装可下载 [Pose-v1.2.0.zip](https://github.com/GuaAha/Pose/releases/download/v1.2.0/Pose-v1.2.0.zip)，把解压出的 `pose` 文件夹放到 `$CODEX_HOME/skills/`，默认应能找到 `~/.codex/skills/pose/SKILL.md`。使用旧版 `sticker-headshots` 的用户改用 `$pose` 调用，确认新版可用后再将旧版移出技能目录。
+手动安装可下载 [Pose-v1.2.1.zip](https://github.com/GuaAha/Pose/releases/download/v1.2.1/Pose-v1.2.1.zip)，把解压出的 `pose` 文件夹放到 `$CODEX_HOME/skills/`，默认应能找到 `~/.codex/skills/pose/SKILL.md`。使用旧版 `sticker-headshots` 的用户改用 `$pose` 调用，确认新版可用后再将旧版移出技能目录。
 
 ## 2. 连接 TapNow，任选一种方式
 
@@ -58,7 +58,7 @@ codex mcp list
 附一张正脸锚点和一张动作图，发送以下内容。
 
 ```text
-用 $pose，图 1 锁定人物、发型和服装，图 2 只取动作。用 TapNow 的 Seedream 5.5，4K、3:4，交付 2496 × 3312 PNG。先告诉我参考图会保存到哪里和预计费用，等我确认后再生成一张。
+用 $pose，图 1 锁定身份、发型、服装和光线。跟随图 2 的动作、景别、人物占比、构图和身体裁切位置，不复制图 2 的人物造型或灯光。用 TapNow 的 Seedream 5.5，4K、3:4，交付 2496 × 3312 PNG。先告诉我参考图会保存到哪里和预计费用，等我确认后再生成一张。
 ```
 
 生成会消耗 Tapies。参考图和输出会保存到 TapNow 画布，项目成员可能看见。请使用有权上传的图片并确认项目可见范围。

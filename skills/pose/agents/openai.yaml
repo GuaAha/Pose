@@ -1,7 +1,7 @@
 interface:
   display_name: "Pose"
   short_description: "用 TapNow 的 Seedream 5.5 制作 4K 白棚人像分镜，支持本地视频选帧"
-  default_prompt: "用 $pose 在 TapNow 上用 Seedream 5.5 生成 4K、3:4 白棚静帧。图 1 锁定人物，其余图只参考动作，每个动作交付一张 2496 × 3312 PNG。"
+  default_prompt: "用 $pose 在 TapNow 上用 Seedream 5.5 生成 4K、3:4 白棚静帧。图 1 锁定身份、发型、服装与光线。默认严格跟随各动作图的姿态、景别、人物占比、构图和身体裁切位置。取景优先遵循本次明确要求，其次遵循该动作预设的特殊要求。每个动作交付一张 2496 × 3312 PNG。"
 
 dependencies:
   tools:
